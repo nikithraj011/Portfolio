@@ -20,7 +20,7 @@ export default function HeroSection({ profile, socials, resume }) {
           <div className="btn-row">
             <a href="#about" className="btn"><User size={18} /> About Me</a>
             <a href="#projects" className="btn btn-ghost"><FolderOpen size={18} /> View Projects</a>
-            {resume && <a href={resume.download_url} className="btn btn-ghost"><Download size={18} /> Download Resume</a>}
+            {resume && <a href={resume.download_url} download={resume.file_name} className="btn btn-ghost"><Download size={18} /> Download Resume</a>}
             <a href="#contact" className="btn btn-ghost"><Mail size={18} /> Contact Me</a>
           </div>
           {socials.length > 0 && (

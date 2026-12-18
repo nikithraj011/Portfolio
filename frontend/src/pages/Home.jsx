@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { api } from "../api.js";
+import { withDefaults } from "../data/siteDefaults.js";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import HeroSection from "../sections/HeroSection.jsx";
@@ -14,27 +15,18 @@ import ContactSection from "../sections/ContactSection.jsx";
 
 export default function Home() {
   const [data, setData] = useState(null);
-  const [error, setError] = useState("");
 
-  const load = () => {
-    setError("");
-    api("/site-data").then(setData).catch((e) => setError(e.message));
-  };
-  useEffect(load, []);
+  // Database content first; anything missing (or an offline backend) falls back to the resume defaults.
+  useEffect(() => {
+    api("/site-data")
+      .then((d) => setData(withDefaults(d)))
+      .catch(() => setData(withDefaults(null)));
+  }, []);
 
   useEffect(() => {
     if (data?.profile?.full_name) document.title = `${data.profile.full_name} | Portfolio`;
   }, [data]);
 
-  if (error) {
-    return (
-      <main className="center-screen">
-        <h1>Couldn't load the portfolio</h1>
-        <p className="muted">{error}</p>
-        <button className="btn" onClick={load}>Try again</button>
-      </main>
-    );
-  }
   if (!data) {
     return <main className="center-screen" aria-busy="true"><Loader2 className="spin" size={32} /></main>;
   }
